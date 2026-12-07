@@ -26,6 +26,7 @@ import {
   countActivityInYear,
   createId,
   formatCurrencyBRL,
+  resolveAssetUrl,
   toLocalDateKey,
 } from '@/lib/storage';
 import ModalSheet from './ModalSheet';
@@ -46,8 +47,9 @@ const QUICK_DEPOSITS = [100, 250, 500, 1000];
 
 function VisionImage({ item }: { item: VisionBoardItem }) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc = resolveAssetUrl(item.imageUrl);
 
-  if (failed || !item.imageUrl) {
+  if (failed || !resolvedSrc) {
     return (
       <div className="w-full aspect-[4/3] flex flex-col items-center justify-center gap-2 p-6 bg-gradient-to-br from-[#E7DFD2] to-[#D7CCB9] dark:from-[#2C2E2A] dark:to-[#222421] text-center">
         <ImageIcon className="w-6 h-6 text-[#8C8478]" />
@@ -60,7 +62,7 @@ function VisionImage({ item }: { item: VisionBoardItem }) {
 
   return (
     <img
-      src={item.imageUrl}
+      src={resolvedSrc}
       alt={item.caption || item.category}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}

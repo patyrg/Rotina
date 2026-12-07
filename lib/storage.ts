@@ -16,6 +16,15 @@ import {
 
 export const STORAGE_KEY = 'caderno_planner_v1';
 
+export function resolveAssetUrl(url?: string): string {
+  if (!url) return '';
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+  if (basePath && url.startsWith('/images/')) {
+    return `${basePath}${url}`;
+  }
+  return url;
+}
+
 export const DEFAULT_STUDY_SUBJECTS = [
   'Tecnologias',
   'Estudos da Linguagem',

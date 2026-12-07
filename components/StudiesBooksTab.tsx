@@ -30,6 +30,7 @@ import {
   countStudyLogsInYear,
   createId,
   formatShortDatePtBr,
+  resolveAssetUrl,
   toLocalDateKey,
 } from '@/lib/storage';
 import ModalSheet from './ModalSheet';
@@ -95,12 +96,13 @@ function getSubjectStyle(subject: string, allSubjects: string[]): string {
 
 function BookCover({ book }: { book: Book }) {
   const [imgFailed, setImgFailed] = useState(false);
-  const showImage = Boolean(book.coverUrl) && !imgFailed;
+  const resolvedSrc = resolveAssetUrl(book.coverUrl);
+  const showImage = Boolean(resolvedSrc) && !imgFailed;
 
   if (showImage) {
     return (
       <img
-        src={book.coverUrl}
+        src={resolvedSrc}
         alt={`Capa de ${book.title}`}
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
