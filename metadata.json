@@ -1,0 +1,6 @@
+{
+  "name": "Caderno",
+  "description": "Planner pessoal minimalista e sem julgamentos para hábitos, treinos, estudos, estante de livros, marmitas e visão.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
